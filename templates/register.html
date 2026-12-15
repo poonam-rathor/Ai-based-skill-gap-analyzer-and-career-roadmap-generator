@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | SkillGap AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-wrapper">
+
+        <section class="auth-brand">
+            <a href="{{ url_for('home') }}" class="auth-logo">
+                SkillGap <span>AI.</span>
+            </a>
+
+            <div class="brand-content">
+                <span class="brand-tag">START YOUR JOURNEY</span>
+
+                <h1>Your next career milestone starts <span>here.</span></h1>
+
+                <p>
+                    Create your account and get a clearer picture
+                    of the skills you need to achieve your career goals.
+                </p>
+
+                <div class="brand-points">
+                    <div>✓ Discover your current skill level</div>
+                    <div>✓ Find skills you need to improve</div>
+                    <div>✓ Follow your personalized roadmap</div>
+                </div>
+            </div>
+
+            <p class="brand-footer">
+                One step at a time. One skill at a time.
+            </p>
+        </section>
+
+        <section class="auth-form-section">
+
+            <div class="auth-card register-card">
+
+                <div class="auth-heading">
+                    <span class="form-tag">GET STARTED</span>
+                    <h2>Create your account</h2>
+                    <p>Join us and start building your career roadmap.</p>
+                </div>
+
+                {% if message %}
+                    <div class="auth-message">
+                        {{ message }}
+                    </div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('register') }}">
+
+                    <div class="form-group">
+                        <label for="full_name">Full Name</label>
+                        <input
+                            type="text"
+                            id="full_name"
+                            name="full_name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                onclick="togglePassword()"
+                            >
+                                Show
+                            </button>
+                        </div>
+
+                        <small class="input-hint">
+                            Use at least 8 characters.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education">Education</label>
+
+                        <select id="education" name="education" required>
+                            <option value="">Select your education</option>
+                            <option value="BCA">BCA</option>
+                            <option value="MCA">MCA</option>
+                            <option value="B.Tech">B.Tech</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        Create My Account
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="auth-switch">
+                    Already have an account?
+                    <a href="{{ url_for('login') }}">Login here</a>
+                </div>
+
+            </div>
+
+            <p class="auth-bottom">
+                © 2026 SkillGap AI. All rights reserved.
+            </p>
+
+        </section>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const button = document.querySelector(".toggle-password");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Roadmap | SkillGap AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="roadmap-page">
+
+    <div class="roadmap-container">
+
+        {% if error %}
+
+            <div class="roadmap-error">
+                <div class="roadmap-error-icon">!</div>
+                <h1>Unable to Generate Roadmap</h1>
+                <p>{{ error }}</p>
+
+                <a href="{{ url_for('analyze') }}" class="roadmap-btn">
+                    Try Again
+                </a>
+            </div>
+
+        {% else %}
+
+            <!-- HEADER -->
+            <header class="roadmap-header">
+
+                <a href="{{ url_for('home') }}" class="roadmap-logo">
+                    SkillGap<span>AI.</span>
+                </a>
+
+                <a href="{{ url_for('home') }}" class="roadmap-home-link">
+                    ← Back to Home
+                </a>
+
+            </header>
+
+
+            <!-- INTRODUCTION -->
+            <section class="roadmap-intro">
+
+                <div class="roadmap-tag">
+                    <span>✦</span> YOUR PERSONALIZED LEARNING JOURNEY
+                </div>
+
+                <h1>
+                    Your Career.
+                    <span>Your Roadmap.</span>
+                </h1>
+
+                <p>
+                    Every skill you improve takes you one step closer
+                    to your career goal. Follow your learning journey
+                    one step at a time.
+                </p>
+
+                <div class="roadmap-career">
+                    <span>YOUR SELECTED CAREER</span>
+                    <h2>{{ result.career }}</h2>
+                </div>
+
+            </section>
+
+
+            <!-- SUMMARY -->
+            <section class="roadmap-overview">
+
+                <div class="overview-card">
+                    <div class="overview-icon">◎</div>
+                    <div>
+                        <h3>{{ result.total_skills_to_improve }}</h3>
+                        <p>Skills to Improve</p>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon">↗</div>
+                    <div>
+                        <h3>{{ result.roadmap|length }}</h3>
+                        <p>Learning Steps</p>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon">✦</div>
+                    <div>
+                        <h3>Personalized</h3>
+                        <p>Learning Sequence</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- LEARNING ROADMAP -->
+            <section class="learning-roadmap">
+
+                <div class="roadmap-section-heading">
+                    <div>
+                        <span class="roadmap-section-tag">YOUR NEXT STEPS</span>
+                        <h2>Your Learning Journey</h2>
+                        <p>Complete each step to strengthen your career skills.</p>
+                    </div>
+                </div>
+
+
+                {% if result.roadmap %}
+
+                    <div class="roadmap-timeline">
+
+                        {% for step in result.roadmap %}
+
+                            <article class="roadmap-step">
+
+                                <div class="timeline-marker">
+                                    <span>{{ step.sequence }}</span>
+                                </div>
+
+
+                                <div class="skill-card">
+
+                                    <!-- CARD HEADER -->
+                                    <div class="skill-card-header">
+
+                                        <div>
+                                            <span class="step-label">
+                                                LEARNING STEP {{ step.sequence }}
+                                            </span>
+
+                                            <h3>{{ step.skill }}</h3>
+                                        </div>
+
+                                        <span class="priority-badge
+                                            {% if step.priority == 'High' %}
+                                                priority-high
+                                            {% elif step.priority == 'Medium' %}
+                                                priority-medium
+                                            {% else %}
+                                                priority-low
+                                            {% endif %}">
+                                            {{ step.priority }} Priority
+                                        </span>
+
+                                    </div>
+
+
+                                    <!-- SKILL LEVELS -->
+                                    <div class="skill-levels">
+
+                                        <div class="level-box">
+                                            <span>Current Level</span>
+                                            <strong>{{ step.current_level }}/5</strong>
+                                        </div>
+
+                                        <div class="level-arrow">→</div>
+
+                                        <div class="level-box">
+                                            <span>Required Level</span>
+                                            <strong>{{ step.required_level }}/5</strong>
+                                        </div>
+
+                                        <div class="gap-box">
+                                            <span>Skill Gap</span>
+                                            <strong>{{ step.gap }}</strong>
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- PROGRESS -->
+                                    <div class="skill-progress-section">
+
+                                        <div class="progress-heading">
+                                            <span>Learning Progress</span>
+
+                                            <strong>
+                                                {{ step.progress_percentage }}%
+                                            </strong>
+                                        </div>
+
+                                        <div class="roadmap-progress-track">
+                                            <div class="roadmap-progress-fill"
+                                                 style="width: {{ step.progress_percentage }}%;">
+                                            </div>
+                                        </div>
+
+                                        <div class="progress-status">
+
+                                            <span class="status-indicator
+                                                {% if step.status == 'Completed' %}
+                                                    status-completed
+                                                {% elif step.status == 'In Progress' %}
+                                                    status-in-progress
+                                                {% else %}
+                                                    status-not-started
+                                                {% endif %}">
+                                            </span>
+
+                                            {{ step.status }}
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- LEARNING RESOURCES -->
+                                    <div class="learning-resources">
+
+                                        <div class="resource-heading">
+                                            <span class="resource-icon">↗</span>
+
+                                            <div>
+                                                <h4>Recommended Learning Resources</h4>
+                                                <p>Free resources to help you improve this skill.</p>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="resource-list">
+
+                                            {% for resource in step.resources %}
+
+                                                <a href="{{ resource.url }}"
+                                                   target="_blank"
+                                                   rel="noopener noreferrer"
+                                                   class="resource-link">
+
+                                                    <div class="resource-details">
+                                                        <strong>{{ resource.name }}</strong>
+
+                                                        <span>
+                                                            {{ resource.platform }}
+                                                            ·
+                                                            {{ resource.type }}
+                                                        </span>
+                                                    </div>
+
+                                                    <span class="resource-arrow">↗</span>
+
+                                                </a>
+
+                                            {% else %}
+
+                                                <p class="no-resource">
+                                                    No learning resources available yet.
+                                                </p>
+
+                                            {% endfor %}
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="roadmap-complete">
+
+                        <div class="complete-icon">✓</div>
+
+                        <h3>You're already meeting the requirements!</h3>
+
+                        <p>
+                            Congratulations! No assessed skill gaps were
+                            found for this career. Keep practicing and
+                            continue developing your skills.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- BOTTOM ACTIONS -->
+            <section class="roadmap-actions">
+
+                <div>
+                    <span class="roadmap-section-tag">KEEP MOVING FORWARD</span>
+                    <h2>Your next improvement starts today.</h2>
+                    <p>Continue learning and keep your skills updated.</p>
+                </div>
+
+                <div class="roadmap-action-buttons">
+
+                    <a href="{{ url_for('assessment') }}"
+                       class="roadmap-btn roadmap-btn-secondary">
+                        Update Assessment
+                    </a>
+
+                    <a href="{{ url_for('analyze') }}"
+                       class="roadmap-btn">
+                        Explore Another Career →
+                    </a>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+
+        <footer class="roadmap-footer">
+            © 2026 SkillGap AI. All Rights Reserved.
+        </footer>
+
+    </div>
+
+</body>
+</html>

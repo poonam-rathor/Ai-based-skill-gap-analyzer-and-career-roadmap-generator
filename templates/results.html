@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Analysis Results | SkillGap AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="results-page">
+
+    <!-- Navigation -->
+    <nav class="results-navbar">
+
+        <a href="{{ url_for('home') }}" class="results-logo">
+            <span class="results-logo-icon">S</span>
+            SkillGap<span>AI</span>
+        </a>
+
+        <div class="results-nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('analyze') }}">New Analysis</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+    </nav>
+
+    <main class="results-main">
+
+        <!-- Page Heading -->
+        <section class="results-heading">
+
+            <div class="results-eyebrow">
+                <span></span>
+                YOUR CAREER ANALYSIS
+            </div>
+
+            <h1>Skill Gap <span>Analysis</span></h1>
+
+            <p>
+                Here's where you stand today and what you need
+                to improve for your target career.
+            </p>
+
+            <div class="target-career">
+                <span>YOUR TARGET ROLE</span>
+                <strong>{{ career_name }}</strong>
+            </div>
+
+        </section>
+
+
+        <!-- Summary -->
+        <section class="results-summary-section">
+
+            <div class="results-section-heading">
+                <div>
+                    <h2>Analysis Overview</h2>
+                    <p>A quick look at your current skill profile.</p>
+                </div>
+            </div>
+
+            <div class="results-summary-grid">
+
+                <div class="results-stat-card">
+                    <div class="results-stat-icon">▦</div>
+                    <span>Total Skills</span>
+                    <strong>{{ result.summary.total_skills }}</strong>
+                    <small>Skills required for this role</small>
+                </div>
+
+                <div class="results-stat-card">
+                    <div class="results-stat-icon">✓</div>
+                    <span>Assessed Skills</span>
+                    <strong>{{ result.summary.assessed_skills }}</strong>
+                    <small>Skills you have evaluated</small>
+                </div>
+
+                <div class="results-stat-card">
+                    <div class="results-stat-icon">◷</div>
+                    <span>Not Assessed</span>
+                    <strong>{{ result.summary.not_assessed }}</strong>
+                    <small>Skills yet to be evaluated</small>
+                </div>
+
+                <div class="results-stat-card success-stat">
+                    <div class="results-stat-icon">↗</div>
+                    <span>Requirements Met</span>
+                    <strong>{{ result.summary.met_skills }}</strong>
+                    <small>Skills meeting requirements</small>
+                </div>
+
+                <div class="results-stat-card warning-stat">
+                    <div class="results-stat-icon">!</div>
+                    <span>Skills With Gaps</span>
+                    <strong>{{ result.summary.gap_skills }}</strong>
+                    <small>Skills needing improvement</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Skill Details -->
+        <section class="results-skills-section">
+
+            <div class="results-section-heading">
+                <div>
+                    <h2>Your Skill Breakdown</h2>
+                    <p>
+                        Compare your current proficiency with
+                        the level required for {{ career_name }}.
+                    </p>
+                </div>
+
+                <div class="level-scale">
+                    <span>LEVEL SCALE</span>
+                    <strong>0 – 5</strong>
+                </div>
+            </div>
+
+
+            <div class="results-skill-list">
+
+                {% for skill in result.details %}
+
+                <article class="results-skill-card">
+
+                    <div class="results-skill-top">
+
+                        <div class="results-skill-name">
+                            <span class="skill-indicator"></span>
+                            <h3>{{ skill.skill }}</h3>
+                        </div>
+
+                        <span class="skill-status
+                            {% if skill.status == 'Requirement Met' or skill.status == 'Exceeds Requirement' %}
+                                status-met
+                            {% elif skill.status == 'High Priority' %}
+                                status-high
+                            {% elif skill.status == 'Not Assessed' %}
+                                status-unassessed
+                            {% else %}
+                                status-medium
+                            {% endif %}
+                        ">
+                            {{ skill.status }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="results-level-details">
+
+                        <div class="level-detail">
+                            <span>Current Level</span>
+
+                            <strong>
+                                {{ skill.current_level if skill.current_level is not none else "N/A" }}
+                                <small>/ 5</small>
+                            </strong>
+                        </div>
+
+                        <div class="level-detail">
+                            <span>Required Level</span>
+
+                            <strong>
+                                {{ skill.required_level }}
+                                <small>/ 5</small>
+                            </strong>
+                        </div>
+
+                        <div class="level-detail gap-detail">
+                            <span>Skill Gap</span>
+
+                            <strong>
+                                {{ skill.gap if skill.gap is not none else "N/A" }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Visual skill level comparison -->
+                    <div class="skill-comparison">
+
+                        <div class="comparison-label">
+                            <span>Current proficiency</span>
+
+                            <strong>
+                                {% if skill.current_level is not none %}
+                                    {{ skill.current_level }}/5
+                                {% else %}
+                                    Not assessed
+                                {% endif %}
+                            </strong>
+                        </div>
+
+                        <div class="comparison-track">
+
+                            {% if skill.current_level is not none %}
+
+                                <div class="current-level-fill"
+                                     style="width: {{ skill.current_level * 20 }}%;">
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="comparison-label required-label">
+                            <span>Required proficiency</span>
+                            <strong>{{ skill.required_level }}/5</strong>
+                        </div>
+
+                        <div class="comparison-track required-track">
+
+                            <div class="required-level-fill"
+                                 style="width: {{ skill.required_level * 20 }}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% else %}
+
+                    <div class="no-results">
+                        <h3>No skill details available</h3>
+                        <p>Complete a skill assessment to see your analysis.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Next Step -->
+        <section class="results-next-step">
+
+            <div>
+                <span class="next-step-label">YOUR NEXT STEP</span>
+
+                <h2>Turn your skill gaps into a learning plan.</h2>
+
+                <p>
+                    Explore your personalized roadmap and discover
+                    what to learn next.
+                </p>
+            </div>
+
+            <a href="{{ url_for('roadmap', career_name=career_name) }}"
+               class="results-roadmap-button">
+                View My Career Roadmap
+                <span>→</span>
+            </a>
+
+        </section>
+
+
+        <!-- Footer Actions -->
+        <div class="results-footer-actions">
+
+            <a href="{{ url_for('analyze') }}">
+                ← Analyze Another Career
+            </a>
+
+            <a href="{{ url_for('home') }}">
+                Back to Home
+            </a>
+
+        </div>
+
+
+        <footer class="results-footer">
+            SkillGap AI <span>·</span> Understand your gaps. Build your future.
+        </footer>
+
+    </main>
+
+</body>
+</html>

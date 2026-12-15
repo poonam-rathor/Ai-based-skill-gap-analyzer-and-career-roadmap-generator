@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Gap Analyzer | SkillGap AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="analyzer-page">
+
+    <nav class="analyzer-navbar">
+
+        <a href="{{ url_for('home') }}" class="analyzer-logo">
+            <span class="logo-symbol">S</span>
+            SkillGap<span>AI</span>
+        </a>
+
+        <div class="analyzer-nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('logout') }}" class="analyzer-logout">
+                Logout
+            </a>
+        </div>
+
+    </nav>
+
+    <main class="analyzer-main">
+
+        <div class="analyzer-heading">
+
+            <div class="analyzer-eyebrow">
+                <span class="eyebrow-dot"></span>
+                CAREER INTELLIGENCE
+            </div>
+
+            <h1>
+                Discover your skill gaps.
+                <span>Build your future.</span>
+            </h1>
+
+            <p>
+                Choose the career you want to pursue. We'll compare
+                your current skills with industry requirements and
+                help you understand what to improve.
+            </p>
+
+        </div>
+
+        {% if error %}
+            <div class="analyzer-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <section class="analyzer-layout">
+
+            <div class="analyzer-form-card">
+
+                <div class="analyzer-card-top">
+
+                    <div>
+                        <span class="analyzer-step">STEP 01 / 01</span>
+                        <h2>Choose your career path</h2>
+                        <p>
+                            Select your target role to begin your
+                            personalized skill analysis.
+                        </p>
+                    </div>
+
+                    <div class="analyzer-card-icon">
+                        <span>↗</span>
+                    </div>
+
+                </div>
+
+                <form action="{{ url_for('analyze') }}" method="POST">
+
+                    <label for="career_name">
+                        Your target career
+                    </label>
+
+                    <div class="analyzer-select-wrapper">
+
+                        <span class="select-icon">⌘</span>
+
+                        <select
+                            name="career_name"
+                            id="career_name"
+                            required
+                        >
+
+                            <option value="">Select your desired career</option>
+
+                            {% for career in careers %}
+
+                                <option value="{{ career.career_name }}">
+                                    {{ career.career_name }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <span class="select-arrow">⌄</span>
+
+                    </div>
+
+                    <div class="analyzer-hint">
+                        <span>ⓘ</span>
+                        Choose the role you want to prepare for,
+                        not necessarily your current job.
+                    </div>
+
+                    <button type="submit" class="analyzer-submit">
+                        Analyze My Skills
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+            <aside class="analyzer-info-card">
+
+                <div class="info-card-label">
+                    WHAT YOU'LL GET
+                </div>
+
+                <h3>Your career readiness report</h3>
+
+                <p>
+                    Understand where you stand and what you need
+                    to learn next.
+                </p>
+
+                <div class="analyzer-benefits">
+
+                    <div class="analyzer-benefit">
+                        <span class="benefit-icon">◎</span>
+                        <div>
+                            <strong>Skill comparison</strong>
+                            <small>Current skills vs required skills</small>
+                        </div>
+                    </div>
+
+                    <div class="analyzer-benefit">
+                        <span class="benefit-icon">⌁</span>
+                        <div>
+                            <strong>Gap identification</strong>
+                            <small>Find skills that need improvement</small>
+                        </div>
+                    </div>
+
+                    <div class="analyzer-benefit">
+                        <span class="benefit-icon">↗</span>
+                        <div>
+                            <strong>Learning roadmap</strong>
+                            <small>Understand your next learning steps</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="analyzer-note">
+                    <span>✦</span>
+                    Your progress starts with understanding
+                    where you are today.
+                </div>
+
+            </aside>
+
+        </section>
+
+        <footer class="analyzer-footer">
+            <span>SkillGap AI</span>
+            <span>Turn your skills into opportunities.</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>

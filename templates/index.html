@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillGap AI | Build Your Career</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <!-- NAVIGATION -->
+    <nav class="home-navbar">
+
+        <a href="/" class="home-logo">
+            SkillGap<span>AI.</span>
+        </a>
+
+        <div class="home-nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+        </div>
+
+        <div class="nav-actions">
+
+            {% if session.get('student_id') %}
+
+                <a href="{{ url_for('assessment') }}" class="nav-login">
+                    My Assessment
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="nav-register">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}" class="nav-login">
+                    Login
+                </a>
+
+                <a href="{{ url_for('register') }}" class="nav-register">
+                    Get Started <span>→</span>
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="home-hero" id="home">
+
+        <div class="hero-left">
+
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                AI-POWERED CAREER INTELLIGENCE
+            </div>
+
+            <h1>
+                Your Skills.
+                Your Potential.
+                <span>Your Future.</span>
+            </h1>
+
+            <p class="hero-description">
+                Stop guessing what to learn next.
+
+                Discover your skill gaps, understand what your
+                dream career requires, and follow a personalized
+                roadmap to become job-ready.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="{{ url_for('analyze') }}" class="hero-primary">
+                    Explore Your Career <span>→</span>
+                </a>
+
+                <a href="{{ url_for('assessment') }}" class="hero-secondary">
+                    Assess My Skills
+                </a>
+
+            </div>
+
+            <div class="hero-trust">
+
+                <div class="trust-item">
+                    <strong>01</strong>
+                    <span>Assess Skills</span>
+                </div>
+
+                <div class="trust-line"></div>
+
+                <div class="trust-item">
+                    <strong>02</strong>
+                    <span>Find Gaps</span>
+                </div>
+
+                <div class="trust-line"></div>
+
+                <div class="trust-item">
+                    <strong>03</strong>
+                    <span>Build Roadmap</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD PREVIEW -->
+        <div class="hero-right">
+
+            <div class="dashboard-glow"></div>
+
+            <div class="preview-dashboard">
+
+                <div class="preview-top">
+
+                    <div>
+                        <span class="preview-label">YOUR CAREER OVERVIEW</span>
+                        <h3>Skill Analysis</h3>
+                    </div>
+
+                    <div class="preview-icon">✦</div>
+
+                </div>
+
+
+                <div class="preview-career">
+
+                    <div>
+                        <span>Selected Career</span>
+                        <h4>Java Backend Developer</h4>
+                    </div>
+
+                    <span class="career-indicator">Career Path</span>
+
+                </div>
+
+
+                <div class="preview-score">
+
+                    <div class="score-content">
+                        <span>Career Readiness</span>
+                        <h2>75<span>%</span></h2>
+                        <small>Illustrative dashboard preview</small>
+                    </div>
+
+                    <div class="score-ring">
+                        <div class="score-ring-inner">
+                            <span>75%</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="preview-divider"></div>
+
+                <div class="skill-preview-heading">
+                    <h4>Skill Overview</h4>
+                    <span>Sample data</span>
+                </div>
+
+
+                <div class="skill-bar-item">
+
+                    <div class="skill-bar-info">
+                        <span>Java</span>
+                        <strong>80%</strong>
+                    </div>
+
+                    <div class="skill-track">
+                        <div class="skill-fill java-fill"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="skill-bar-item">
+
+                    <div class="skill-bar-info">
+                        <span>SQL</span>
+                        <strong>65%</strong>
+                    </div>
+
+                    <div class="skill-track">
+                        <div class="skill-fill sql-fill"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="skill-bar-item">
+
+                    <div class="skill-bar-info">
+                        <span>Spring Boot</span>
+                        <strong>40%</strong>
+                    </div>
+
+                    <div class="skill-track">
+                        <div class="skill-fill spring-fill"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="preview-footer">
+                    <span class="online-dot"></span>
+                    {{ database_status }}
+                </div>
+
+            </div>
+
+            <div class="floating-card floating-top">
+                <span class="floating-icon">✦</span>
+                <div>
+                    <strong>Smart Analysis</strong>
+                    <small>Find your skill gaps</small>
+                </div>
+            </div>
+
+            <div class="floating-card floating-bottom">
+                <span class="floating-check">✓</span>
+                <div>
+                    <strong>Personalized Roadmap</strong>
+                    <small>Learn step by step</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="home-about" id="about">
+
+        <div class="section-heading">
+
+            <span class="section-tag">WHY SKILLGAP AI?</span>
+
+            <h2>
+                Build a career with
+                <span>clarity and direction.</span>
+            </h2>
+
+            <p>
+                Knowing your career goal is only the beginning.
+                Understanding the skills needed to reach it makes
+                the difference.
+            </p>
+
+        </div>
+
+        <div class="about-stats">
+
+            <div class="stat-box">
+                <h3>01</h3>
+                <p>Assess your current skills</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>02</h3>
+                <p>Identify missing skills</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>03</h3>
+                <p>Follow a learning roadmap</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="home-features" id="features">
+
+        <div class="section-heading">
+
+            <span class="section-tag">WHAT WE OFFER</span>
+
+            <h2>
+                Everything you need to
+                <span>move forward.</span>
+            </h2>
+
+            <p>
+                A structured approach to understanding your
+                abilities and planning your professional growth.
+            </p>
+
+        </div>
+
+
+        <div class="home-feature-grid">
+
+            <div class="home-feature-card">
+
+                <div class="feature-icon">⌘</div>
+
+                <span class="feature-number">01 / ANALYSIS</span>
+
+                <h3>Skill Assessment</h3>
+
+                <p>
+                    Evaluate your current technical and
+                    professional skills through a structured
+                    self-assessment.
+                </p>
+
+            </div>
+
+
+            <div class="home-feature-card featured-card">
+
+                <div class="feature-icon">⌕</div>
+
+                <span class="feature-number">02 / DISCOVERY</span>
+
+                <h3>Skill Gap Detection</h3>
+
+                <p>
+                    Compare your current abilities with
+                    career requirements and discover
+                    what needs improvement.
+                </p>
+
+            </div>
+
+
+            <div class="home-feature-card">
+
+                <div class="feature-icon">↗</div>
+
+                <span class="feature-number">03 / GROWTH</span>
+
+                <h3>Career Roadmap</h3>
+
+                <p>
+                    Get an organized learning sequence,
+                    free learning resources and a way
+                    to track your progress.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="home-workflow" id="how-it-works">
+
+        <div class="section-heading">
+
+            <span class="section-tag">YOUR JOURNEY</span>
+
+            <h2>
+                From where you are to
+                <span>where you want to be.</span>
+            </h2>
+
+            <p>
+                Follow three simple steps to create your
+                personalized career development plan.
+            </p>
+
+        </div>
+
+
+        <div class="workflow-grid">
+
+            <div class="workflow-item">
+
+                <span class="workflow-number">01</span>
+
+                <h3>Choose Your Career</h3>
+
+                <p>
+                    Select a career path that matches
+                    your professional interests.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-item">
+
+                <span class="workflow-number">02</span>
+
+                <h3>Analyze Your Skills</h3>
+
+                <p>
+                    Assess your skill levels and
+                    discover the areas you need to improve.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-item">
+
+                <span class="workflow-number">03</span>
+
+                <h3>Follow Your Roadmap</h3>
+
+                <p>
+                    Learn in a structured order,
+                    use resources and track your progress.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="home-cta">
+
+        <div class="cta-content">
+
+            <span class="section-tag">YOUR NEXT STEP STARTS HERE</span>
+
+            <h2>
+                Don't just dream about
+                your career. <span>Build it.</span>
+            </h2>
+
+            <p>
+                Understand your skills, discover your gaps
+                and start working towards your career goals.
+            </p>
+
+            <a href="{{ url_for('register') }}" class="hero-primary">
+                Start Your Journey <span>→</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="home-footer" id="contact">
+
+        <div class="footer-main">
+
+            <div>
+                <a href="/" class="home-logo">
+                    SkillGap<span>AI.</span>
+                </a>
+
+                <p>
+                    Discover your potential.
+                    Build your future.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 SkillGap AI. All Rights Reserved.</p>
+            <p>Built to help students plan their careers.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>

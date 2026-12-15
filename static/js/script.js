@@ -1,0 +1,1 @@
+console.log("SkillGap AI application loaded successfully!");

@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Assessment | SkillGap AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="assessment-page">
+
+    <!-- Navbar -->
+    <nav class="assessment-navbar">
+
+        <a href="{{ url_for('home') }}" class="assessment-logo">
+            <span class="assessment-logo-icon">S</span>
+            SkillGap<span>AI</span>
+        </a>
+
+        <div class="assessment-nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('analyze') }}">Skill Analysis</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <main class="assessment-main">
+
+        <!-- Heading -->
+        <section class="assessment-heading">
+
+            <div class="assessment-eyebrow">
+                <span></span>
+                KNOW YOUR CURRENT LEVEL
+            </div>
+
+            <h1>
+                Assess your <span>skills.</span>
+            </h1>
+
+            <p>
+                Rate your current knowledge honestly. Your assessment
+                helps us identify skill gaps and create a learning path
+                suited to your career goals.
+            </p>
+
+        </section>
+
+
+        {% if message %}
+            <div class="assessment-message">
+                <span>✓</span>
+                {{ message }}
+            </div>
+        {% endif %}
+
+
+        {% if skills %}
+
+        <!-- Progress overview -->
+        <section class="assessment-overview">
+
+            <div>
+                <span class="overview-label">ASSESSMENT PROGRESS</span>
+
+                <h2>
+                    <span id="rated-count">0</span>
+                    <small>/ {{ skills|length }} skills rated</small>
+                </h2>
+            </div>
+
+            <div class="assessment-progress-track">
+                <div id="assessment-progress-fill"></div>
+            </div>
+
+            <p>
+                You can save your assessment now and update your ratings
+                whenever your skills improve.
+            </p>
+
+        </section>
+
+
+        <!-- Proficiency guide -->
+        <section class="proficiency-guide">
+
+            <div class="guide-heading">
+                <h2>Understand the levels</h2>
+                <p>Use this scale to rate each skill consistently.</p>
+            </div>
+
+            <div class="proficiency-levels">
+
+                <div class="proficiency-level">
+                    <strong>0</strong>
+                    <span>No knowledge</span>
+                </div>
+
+                <div class="proficiency-level">
+                    <strong>1</strong>
+                    <span>Beginner</span>
+                </div>
+
+                <div class="proficiency-level">
+                    <strong>2</strong>
+                    <span>Basic</span>
+                </div>
+
+                <div class="proficiency-level">
+                    <strong>3</strong>
+                    <span>Intermediate</span>
+                </div>
+
+                <div class="proficiency-level">
+                    <strong>4</strong>
+                    <span>Advanced</span>
+                </div>
+
+                <div class="proficiency-level">
+                    <strong>5</strong>
+                    <span>Proficient</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Skill assessment form -->
+        <form method="POST"
+              action="{{ url_for('assessment') }}"
+              class="assessment-form">
+
+            <div class="assessment-list-heading">
+                <div>
+                    <h2>Your skills</h2>
+                    <p>Select a proficiency level for each skill.</p>
+                </div>
+
+                <span class="assessment-scale-tag">SCALE: 0–5</span>
+            </div>
+
+
+            <div class="assessment-skills-grid">
+
+                {% for skill in skills %}
+
+                <article class="assessment-skill-card">
+
+                    <div class="assessment-skill-header">
+
+                        <div class="assessment-skill-symbol">
+                            {{ loop.index }}
+                        </div>
+
+                        <div class="assessment-skill-info">
+                            <h3>{{ skill.skill_name }}</h3>
+                            <span>{{ skill.category }}</span>
+                        </div>
+
+                    </div>
+
+
+                    <label for="skill_{{ skill.skill_id }}">
+                        Your proficiency level
+                    </label>
+
+                    <select
+                        name="skill_{{ skill.skill_id }}"
+                        id="skill_{{ skill.skill_id }}"
+                        class="assessment-select"
+                    >
+
+                        <option value="">
+                            Not assessed yet
+                        </option>
+
+                        {% for level in range(0, 6) %}
+
+                            <option
+                                value="{{ level }}"
+                                {% if skill.current_level is not none
+                                    and skill.current_level == level %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ level }} -
+                                {% if level == 0 %}No knowledge
+                                {% elif level == 1 %}Beginner
+                                {% elif level == 2 %}Basic
+                                {% elif level == 3 %}Intermediate
+                                {% elif level == 4 %}Advanced
+                                {% elif level == 5 %}Proficient
+                                {% endif %}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+
+                    <div class="assessment-card-footer">
+
+                        <span class="selected-level-label">
+                            {% if skill.current_level is not none %}
+                                Current rating: {{ skill.current_level }}/5
+                            {% else %}
+                                Not rated
+                            {% endif %}
+                        </span>
+
+                        <span class="rating-indicator">
+                            {% if skill.current_level is not none %}
+                                ✓ Rated
+                            {% else %}
+                                ○ Pending
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Save section -->
+            <div class="assessment-save-section">
+
+                <div>
+                    <h3>Ready to save your assessment?</h3>
+                    <p>
+                        Your ratings will be saved to your student profile.
+                        You can update them as you learn.
+                    </p>
+                </div>
+
+                <button type="submit" class="assessment-save-button">
+                    Save My Assessment
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </form>
+
+        {% else %}
+
+            <div class="assessment-empty">
+                <h2>No skills available</h2>
+                <p>There are currently no skills to assess.</p>
+            </div>
+
+        {% endif %}
+
+
+        <!-- Footer links -->
+        <div class="assessment-footer-links">
+
+            <a href="{{ url_for('analyze') }}">
+                ← Go to Skill Gap Analysis
+            </a>
+
+            <a href="{{ url_for('home') }}">
+                Back to Home
+            </a>
+
+        </div>
+
+
+        <footer class="assessment-footer">
+            SkillGap AI <span>·</span> Learn. Improve. Grow.
+        </footer>
+
+    </main>
+
+
+    <!-- Live assessment counter -->
+    <script>
+        const skillSelects = document.querySelectorAll(
+            ".assessment-select"
+        );
+
+        const ratedCount = document.getElementById("rated-count");
+        const progressFill = document.getElementById(
+            "assessment-progress-fill"
+        );
+
+        function updateAssessmentProgress() {
+
+            let rated = 0;
+
+            skillSelects.forEach(select => {
+
+                const card = select.closest(".assessment-skill-card");
+                const label = card.querySelector(".selected-level-label");
+                const indicator = card.querySelector(".rating-indicator");
+
+                if (select.value !== "") {
+
+                    rated++;
+
+                    label.textContent =
+                        `Current rating: ${select.value}/5`;
+
+                    indicator.textContent = "✓ Rated";
+
+                } else {
+
+                    label.textContent = "Not rated";
+                    indicator.textContent = "○ Pending";
+
+                }
+
+            });
+
+            const total = skillSelects.length;
+
+            ratedCount.textContent = rated;
+
+            const percentage = total > 0
+                ? (rated / total) * 100
+                : 0;
+
+            progressFill.style.width = percentage + "%";
+        }
+
+        skillSelects.forEach(select => {
+            select.addEventListener("change", updateAssessmentProgress);
+        });
+
+        updateAssessmentProgress();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SkillGap AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-wrapper">
+
+        <section class="auth-brand">
+            <a href="{{ url_for('home') }}" class="auth-logo">
+                SkillGap <span>AI.</span>
+            </a>
+
+            <div class="brand-content">
+                <span class="brand-tag">YOUR CAREER. YOUR FUTURE.</span>
+
+                <h1>Turn your skills into your <span>strength.</span></h1>
+
+                <p>
+                    Discover your skill gaps, identify your strengths,
+                    and follow a personalized roadmap to reach your
+                    dream career.
+                </p>
+
+                <div class="brand-points">
+                    <div>✓ Personalized career roadmaps</div>
+                    <div>✓ Smart skill gap analysis</div>
+                    <div>✓ Track your learning progress</div>
+                </div>
+            </div>
+
+            <p class="brand-footer">
+                Build skills. Build confidence. Build your future.
+            </p>
+        </section>
+
+        <section class="auth-form-section">
+
+            <div class="auth-card">
+
+                <div class="auth-heading">
+                    <span class="form-tag">WELCOME BACK</span>
+                    <h2>Sign in to your account</h2>
+                    <p>Continue your career development journey.</p>
+                </div>
+
+                {% if message %}
+                    <div class="auth-message">
+                        {{ message }}
+                    </div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('login') }}">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                onclick="togglePassword()"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        Login to Account
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="auth-switch">
+                    Don't have an account?
+                    <a href="{{ url_for('register') }}">Create account</a>
+                </div>
+
+            </div>
+
+            <p class="auth-bottom">
+                © 2026 SkillGap AI. All rights reserved.
+            </p>
+
+        </section>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const button = document.querySelector(".toggle-password");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+
+</body>
+</html>
